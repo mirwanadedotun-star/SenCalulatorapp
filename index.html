@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Basic Calculator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #eef2f7, #d9e2ec);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+
+      .calculator {
+        background-color: #ffffff;
+        width: 320px;
+        border-radius: 14px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        padding: 22px;
+      }
+
+      .display {
+        width: 100%;
+        height: 55px;
+        font-size: 24px;
+        text-align: right;
+        padding: 10px;
+        box-sizing: border-box;
+        margin-bottom: 18px;
+        border: none;
+        border-radius: 8px;
+        background-color: #f1f3f5;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+
+      button {
+        height: 50px;
+        font-size: 17px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background-color: #e9ecef;
+        transition: background-color 0.2s ease, transform 0.1s ease;
+      }
+
+      button:active {
+        transform: scale(0.96);
+      }
+
+      button:hover {
+        background-color: #dee2e6;
+      }
+
+      .operator {
+        background-color: #0d6efd;
+        color: #ffffff;
+      }
+
+      .operator:hover {
+        background-color: #0b5ed7;
+      }
+
+      .equal {
+        background-color: #198754;
+        color: #ffffff;
+        grid-column: span 2;
+        font-weight: bold;
+      }
+
+      .equal:hover {
+        background-color: #157347;
+      }
+
+      .clear {
+        background-color: #dc3545;
+        color: #ffffff;
+        grid-column: span 2;
+        font-weight: bold;
+      }
+
+      .clear:hover {
+        background-color: #bb2d3b;
+      }
+
+      .student-info {
+        text-align: center;
+        margin-top: 22px;
+        padding-top: 12px;
+        border-top: 1px solid #e0e0e0;
+      }
+
+      .student-info h1 {
+        font-size: 16px;
+        margin: 4px 0;
+      }
+
+      .student-info h2,
+      .student-info h3 {
+        font-size: 14px;
+        margin: 2px 0;
+        font-weight: normal;
+        color: #555;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="calculator">
+      <input type="text" id="display" class="display" readonly />
+
+      <div class="buttons">
+        <button onclick="appendValue('7')">7</button>
+        <button onclick="appendValue('8')">8</button>
+        <button onclick="appendValue('9')">9</button>
+        <button class="operator" onclick="appendValue('/')">÷</button>
+
+        <button onclick="appendValue('4')">4</button>
+        <button onclick="appendValue('5')">5</button>
+        <button onclick="appendValue('6')">6</button>
+        <button class="operator" onclick="appendValue('*')">×</button>
+
+        <button onclick="appendValue('1')">1</button>
+        <button onclick="appendValue('2')">2</button>
+        <button onclick="appendValue('3')">3</button>
+        <button class="operator" onclick="appendValue('-')">−</button>
+
+        <button onclick="appendValue('0')">0</button>
+        <button onclick="appendValue('.')">.</button>
+        <button class="operator" onclick="appendValue('+')">+</button>
+
+        <button class="clear" onclick="clearDisplay()">Clear</button>
+        <button class="equal" onclick="calculateResult()">=</button>
+      </div>
+
+      <div class="student-info">
+        <h1>Fadeyi Mirwan Adedotun</h1>
+        <h2>Matric No: 24/15894</h2>
+        <h3>Department: Cyber Security</h3>
+      </div>
+    </div>
+
+    <script>
+      const display = document.getElementById("display");
+
+      function appendValue(value) {
+        display.value += value;
+      }
+
+      function clearDisplay() {
+        display.value = "";
+      }
+
+      function calculateResult() {
+        try {
+          display.value = eval(display.value);
+        } catch {
+          display.value = "Error";
+        }
+      }
+    </script>
+  </body>
+</html>
